@@ -72,7 +72,7 @@
       "id": "sports-hall",
       "name": "Sports hall Prince Henri",
       "kind": "landmark",
-      "icon": "landmark",
+      "icon": "sports",
       "color": "#5b6475",
       "landmark": true,
       "tour": true,
@@ -116,7 +116,7 @@
       "id": "station",
       "name": "Walferdange station",
       "kind": "landmark",
-      "icon": "landmark",
+      "icon": "train",
       "color": "#5b6475",
       "landmark": true,
       "geo": {
