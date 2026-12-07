@@ -45,29 +45,6 @@
       "tourPhotoCredit": "GilPe, CC BY-SA 4.0, via Wikimedia Commons — “Walferdange, Grünewald, Raschpëtzer (107).jpg”"
     },
     {
-      "id": "townhall",
-      "name": "Town hall (Mairie)",
-      "kind": "landmark",
-      "icon": "landmark",
-      "color": "#5b6475",
-      "landmark": true,
-            "geo": {
-        "crs": "EPSG:4326",
-        "lat": 49.658566,
-        "lon": 6.130508,
-        "status": "documented"
-      },
-      "buildingRadius": 45,
-      "source": "osm-poi",
-      "osm": "Mairie de Walferdange, 1 Place de la Mairie",
-      "status": "documented",
-      "tourPhoto": "assets/poi/placeholder.webp",
-      "tourPhotoPlaceholder": true,
-      "description": "Mairie de Walferdange (1, Place de la Mairie), next to the kiosk square. Guided visits of the Raschpëtzer can be booked here (Leaflet 2017).",
-      "note": "Position: OpenStreetMap amenity=townhall 'Mairie de Walferdange' (via Nominatim). Landmark for orientation only.",
-      "caption": "Walferdange town hall — guided visits of the qanat are booked here."
-    },
-    {
       "id": "sports-hall",
       "name": "Sports hall Prince Henri",
       "kind": "landmark",
