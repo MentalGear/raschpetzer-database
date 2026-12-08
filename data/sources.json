@@ -184,5 +184,6 @@
     "authors": ["Syndicat d'initiative et de tourisme de la Commune de Walferdange"],
     "year": 2017,
     "note": "sources/primary/20170501 Dépliant Rachpëtzer_en.pdf. Access map (p.1): walking route to the visitor's gallery starts at the car park by the bus stop on the CR 125 ('15-minute walk from the car park adjacent to the CR 125 road'); inset plan marks the 'Release of diverted water' SW of P-4."
-  }
+  },
+  "faber1988": {"type": "article", "crm": "E31_Document", "short": "Faber 1988/2015", "title": "Die Römervilla zwischen Heisdorf und Helmsingen in den Flurbereichen Stengbeer und Steinenstücker", "authors": ["Faber, Georges"], "year": 2015, "written": 1988, "pages": "105–146", "note": "Manuscript of 1988, printed 2015; drawings by Henri Werner. Field names, chance finds, a resistivity test and the author's conjectural plan of the villa. The title of the volume it appeared in is still to be added."}
 }
