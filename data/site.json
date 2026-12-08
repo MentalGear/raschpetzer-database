@@ -66,19 +66,94 @@
   "villa": {
     "id": "recipient-villa",
     "crm": "E27_Site",
-    "name": "Roman villa (inferred recipient)",
-    "role": "water recipient at the western (valley) end of the qanat",
+    "name": "Roman villa (Stengbeer-Steinenstücker)",
+    "role": "Roman estate below the Pëtschend plateau; possibly supplied by the Raschpëtzer or the Dauvebur spring (link not proven)",
     "modelSide": "west",
-    "approxElevationMasl": 330,
+    "approxElevationMasl": 250,
     "status": "inferred",
-    "confidence": "low",
-    "source": "brochure2018",
-    "geo": { "crs": "EPSG:4326", "lat": 49.66675, "lon": 6.140139, "status": "inferred",
-      "note": "Inferred position 49°40′00.3″N 6°08′24.5″E — a working estimate of the downslope recipient, not surveyed." },
-    "note": "The qanat carried water east→west toward the Alzette valley to supply a Roman estate. The villa's site is not confirmed; it is placed at an INFERRED coordinate (49°40′00.3″N 6°08′24.5″E) downslope to the west — a working estimate, not a surveyed location.",
+    "confidence": "medium",
+    "source": "faber1988",
+    "geo": {
+      "crs": "EPSG:4326",
+      "lat": 49.66694,
+      "lon": 6.14015,
+      "status": "inferred",
+      "note": "Centre of the find area in the fields Stengbeer / Steinenstücker (Hougericht, between Heisdorf and Helmsange), located from Faber's field maps (figs. B5, D1, E10) matched to OpenStreetMap: ±50 m. The earlier working estimate (49.66675, 6.140139) lies ~21 m to the south."
+    },
+    "note": "Never excavated: known only from chance finds over about 200 m E–W × 110+ m N–S (Faber 1988, p. 116): roof tiles (tegulae, imbrices), walls with lime mortar and plaster, a 4 × 5 m room reached by a 2 m wide stair with amphorae and a soot-blackened limestone column (destroyed by fire), a 3 × 3 m sunken room, a black-and-white mosaic, iron slag, and coins of Valentinian I and Gratian (late 4th c.). No bath, hypocaust or water line has been found. The buildings drawn here are a hypothesis after Faber's conjectural plan (fig. E10, 'willkürliche Annahme', p. 131) and comparable villas of the region (Echternach, Nennig).",
     "_prov": {
-      "role": { "loc": "p.4; p.9", "note": "flow toward the Alzette valley to serve a Roman settlement downslope" },
-      "status": { "note": "position inferred (user-provided coordinate), not surveyed — rendered as an inferred marker" }
+      "geo": {
+        "loc": "figs. B5, D1, E10; pp. 111, 122, 132",
+        "note": "located by us from the figures (OSM match), ±50 m"
+      },
+      "note": {
+        "loc": "pp. 112–116, 128–131"
+      },
+      "role": {
+        "loc": "p. 121, 145",
+        "note": "Faber: Raschpëtzer 'Hypothese: Ziel Villa'"
+      }
+    },
+    "reconstruction": {
+      "status": "hypothetical",
+      "house": {
+        "lat": 49.66699,
+        "lon": 6.14158,
+        "lengthM": 48,
+        "depthM": 16,
+        "facing": "west",
+        "note": "Portico villa with corner towers, long side along the contours, front downslope (west); the found rooms lie at its rear (east). Hypothetical."
+      },
+      "enclosure": {
+        "lat": 49.66694,
+        "lon": 6.14015,
+        "ewM": 190,
+        "nsM": 135,
+        "note": "Faber's conjectural enclosure (fig. E10); drawn dashed."
+      },
+      "outbuildings": [
+        {
+          "lat": 49.66745,
+          "lon": 6.1393,
+          "lengthM": 22,
+          "depthM": 9
+        },
+        {
+          "lat": 49.6665,
+          "lon": 6.1395,
+          "lengthM": 18,
+          "depthM": 9
+        }
+      ],
+      "finds": [
+        {
+          "id": "h",
+          "lat": 49.66716,
+          "lon": 6.14172,
+          "wM": 5,
+          "dM": 4,
+          "label": "Room with stair, amphorae and a burnt column (dug 1947)",
+          "loc": "p. 115"
+        },
+        {
+          "id": "g",
+          "lat": 49.66681,
+          "lon": 6.14162,
+          "wM": 3,
+          "dM": 3,
+          "label": "Sunken room 3 × 3 m; late Roman coins nearby",
+          "loc": "p. 113"
+        },
+        {
+          "id": "i",
+          "lat": 49.66716,
+          "lon": 6.14117,
+          "wM": 4,
+          "dM": 4,
+          "label": "Black-and-white mosaic (trenches 1954)",
+          "loc": "p. 115"
+        }
+      ]
     }
   },
 
