@@ -73,6 +73,17 @@
       "source": "brochure2018", "status": "documented", "paradataRef": ["pd-aux-system"],
       "_prov": { "relationToMain": { "loc": "p.21-22" } }
     },
+    "boardSediment": {
+      "_doc": "ILLUSTRATIVE, NOT SURVEYED. The floor sediment / spoil drawn in the gallery on the site's information panel, traced by eye from that drawing — used only to draw the board look ('Detailed qanat'). No survey of the silt exists. Each segment runs between two neighbouring main-line shafts (west→east); prof is a list of [t, h] control points: t = fraction of the way from 'from' to 'to', h = deposit thickness as a fraction of the drawn tunnel height (0 = clean floor). Segments not listed are drawn clear. dashedRoof lists the stretches whose tunnel roof the panel draws dashed. The concave fillets at the foot of the shafts that reach the gallery are drawn with the shafts, not here.",
+      "source": "infoboard-raschpetzer", "status": "schematic",
+      "segments": [
+        { "from": "P-5", "to": "P-4", "prof": [[0.04, 0], [0.12, 0.7], [1, 0.85]] },
+        { "from": "P-4", "to": "P-1", "prof": [[0, 0.85], [0.86, 0.85], [0.96, 0.3], [1, 0.08]] },
+        { "from": "P1", "to": "P2", "prof": [[0.06, 0], [0.22, 0.28], [0.75, 0.42], [1, 0.48]] },
+        { "from": "P3", "to": "P4", "prof": [[0, 0.45], [0.5, 0.5], [0.88, 0.6], [0.95, 0.5], [0.99, 0]] }
+      ],
+      "dashedRoof": [["P2", "P3"]]
+    },
     "overflowChannel": {
       "id": "p4-overflow-lateral",
       "atShaft": "P-4",

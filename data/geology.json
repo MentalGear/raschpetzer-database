@@ -1,5 +1,25 @@
 {
   "_doc": "Stratigraphy + structure facts. Layer NAMES/codes/roles, the ~2% dip and the cited thickness/elevation ranges are facts (Brochure 2018 fig.4-2/4-3, p.6/14/15). RENDER CAVEAT (paradata pd-strata-render): the cross-section draws the sandstone/marl interface (= groundwater table ≈ gallery floor, fig.5-24) at its REAL elevation, but the weathered-cover / marl / keuper sub-thicknesses are approximate display values, NOT the cited ranges. Colours live in model-config.json, joined by `code`.",
+  "boardProfile": {
+    "_doc": "ILLUSTRATIVE, NOT SURVEYED. The strata as the site's information panel draws them along the gallery, traced by eye from that drawing — used only by the board look ('Detailed geology'); the standard look keeps the data-driven layers above. Three bands only, as on the panel: a beige soil cap, the light-blue (water-bearing) sandstone, and the teal marl down to the base of the block. Per control shaft: cap = depth of the cap's base and teal = depth of the marl's top, both as fractions of the depth from the surface to the gallery floor (0 = surface, 1 = floor; teal ≤ cap means no blue band there). Interpolated by longitude between the shafts. dripsM / dripFrac: the period (m) and depth (fraction) of the scalloped 'drips' of the cap into the sandstone, as drawn.",
+    "source": "infoboard-raschpetzer", "status": "schematic",
+    "dripsM": 45, "dripFrac": 0.09,
+    "points": [
+      { "at": "P-5", "cap": 0.5, "teal": 0.5 },
+      { "at": "P-4", "cap": 0.5, "teal": 0.5 },
+      { "at": "P-1", "cap": 0.35, "teal": 0.35 },
+      { "at": "P0", "cap": 0.14, "teal": 0.36 },
+      { "at": "P1", "cap": 0.09, "teal": 0.45 },
+      { "at": "P2", "cap": 0.06, "teal": 0.64 },
+      { "at": "P3", "cap": 0.05, "teal": 0.66 },
+      { "at": "P4", "cap": 0.065, "teal": 0.75 },
+      { "at": "P5", "cap": 0.12, "teal": 0.78 },
+      { "at": "P6", "cap": 0.2, "teal": 0.82 },
+      { "at": "P7", "cap": 0.22, "teal": 0.86 },
+      { "at": "P8", "cap": 0.24, "teal": 0.97 },
+      { "at": "P9", "cap": 0.24, "teal": 1.0 }
+    ]
+  },
   "geology": {
     "id": "raschpetzer-geology", "crm": "E4_Period",
     "strataDipPct": 2,

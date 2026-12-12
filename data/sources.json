@@ -9,6 +9,14 @@
     "rights": "Public heritage-site description",
     "note": "Present-day surface state of the shaft heads at the Raschpëtzer archaeological park: the excavated shafts are covered with modern metal lids; P5 and P-4 carry windowed viewing covers; P4 keeps its documented concrete slab cap. Corroborated by public site descriptions (Wikipedia / Subterranea Britannica / Visit Luxembourg) and Brochure 2018."
   },
+  "infoboard-raschpetzer": {
+    "type": "panel",
+    "crm": "E31_Document",
+    "short": "Site info board",
+    "title": "Raschpëtzer on-site information panel: block diagram of the qanat (section along the gallery)",
+    "rights": "© SIT Walferdange; drawing used as a visual reference only",
+    "note": "Illustrative drawing on the information panel at the site. Used only as the style and layout reference for the app's 'Info-board look'; anything traced from it is schematic, not a measurement."
+  },
   "brochure2018": {
     "type": "book",
     "crm": "E31_Document",
