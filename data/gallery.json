@@ -74,7 +74,7 @@
       "_prov": { "relationToMain": { "loc": "p.21-22" } }
     },
     "boardShafts": {
-      "_doc": "ILLUSTRATIVE, NOT SURVEYED. How the site's information panel draws each shaft in its section, used only by the board look ('Detailed qanat'): fill = 'dark' (grey stipple), 'open' (white) or 'lined' (stippled lining walls round an open core, P-4) — the panel's own coding, not the documented/inferred status; openTop = fraction of the shaft (from the head) drawn white above the stipple; flare = relative size of the foot's flare into the gallery (0 = none); headDrop = fraction of the drawn length cut from the top (the panel draws the auxiliary shafts as short stubs); postulated = shafts the panel draws dashed between two documented ones (t = fraction of the way), placed there because the data has no position for them.",
+      "_doc": "ILLUSTRATIVE, NOT SURVEYED. How the site's information panel draws each shaft in its section, used only by the board look ('Detailed qanat'): fill = 'dark' (grey stipple), 'open' (white) or 'lined' (stippled lining walls round an open core, P-4) — the panel's own coding, not the documented/inferred status; openTop = fraction of the shaft (from the head) drawn white above the stipple; flare = relative size of the foot's flare into the gallery (0 = none); headDrop = fraction of the drawn length cut from the top (the panel draws the auxiliary shafts as short stubs); postulated = shafts the panel draws dashed between two documented ones (t = fraction of the way), placed there because the data has no position for them. headMark: a symbol the panel draws over a head ('pi': the red Π over P1 — an A-frame headframe straddling the head, drawn as a symbol).",
       "source": "infoboard-raschpetzer",
       "status": "schematic",
       "fill": {
@@ -101,11 +101,13 @@
       "flare": {
         "P-7A": 0.25,
         "P2": 1.7,
-        "P3": 0.6
+        "P3": 1.1
       },
+      "headMark": { "P1": "pi" },
       "headDrop": {
         "P-7A": 0.5,
-        "P-5A": 0.45
+        "P-5A": 0.45,
+        "P-5": 0.12
       },
       "postulated": [
         {
@@ -123,7 +125,7 @@
       ]
     },
     "boardSediment": {
-      "_doc": "ILLUSTRATIVE, NOT SURVEYED. The floor sediment / spoil drawn in the gallery on the site's information panel, traced by eye from that drawing — used only to draw the board look ('Detailed qanat'). No survey of the silt exists. Each segment runs between two neighbouring main-line shafts (west→east); prof is a list of [t, h] control points: t = fraction of the way from 'from' to 'to', h = deposit thickness as a fraction of the drawn tunnel height (0 = clean floor). Segments not listed are drawn clear. dashedRoof lists the stretches whose tunnel roof the panel draws dashed. The concave fillets at the foot of the shafts that reach the gallery are drawn with the shafts, not here. waterEnd: where the panel's water line stops (t of the way between two shafts). auxExtendW: how far (shaft widths) the auxiliary channel runs on past P-5A. stubs: short stretches drawn past a shaft — the stippled stub west of P-5 and the open, round-ended tunnel end east of P9 (len in shaft widths away from shaft 'away'; dy, h in gallery heights).",
+      "_doc": "ILLUSTRATIVE, NOT SURVEYED. The floor sediment / spoil drawn in the gallery on the site's information panel, traced by eye from that drawing — used only to draw the board look ('Detailed qanat'). No survey of the silt exists. Each segment runs between two neighbouring main-line shafts (west→east); prof is a list of [t, h] control points: t = fraction of the way from 'from' to 'to', h = deposit thickness as a fraction of the drawn tunnel height (0 = clean floor). Segments not listed are drawn clear. dashedRoof lists the stretches whose tunnel roof the panel draws dashed. The concave fillets at the foot of the shafts that reach the gallery are drawn with the shafts, not here. waterEnd: where the panel's water line stops (t of the way between two shafts). auxExtendW: how far (shaft widths) the auxiliary channel runs on past P-5A. stubs: short stretches drawn past a shaft — the stippled stub west of P-5 and the open, round-ended tunnel end east of P9 (len in shaft widths away from shaft 'away'; dy, h in gallery heights). westScale: the gallery's drawn height west of P-1 (the panel draws it slimmer there). overflowSketch / p5Drain / visitorSketch: the P-4 overflow line down to its spring, the drain curling off the P-5 foot and the visitor gallery, as the panel sketches them (points in shaft widths from the shaft's foot, + toward the named shaft / up) — not their surveyed geometry.",
       "source": "infoboard-raschpetzer", "status": "schematic",
       "segments": [
         { "from": "P-5", "to": "P-4", "prof": [[0.04, 0], [0.12, 0.7], [1, 0.85]] },
@@ -131,9 +133,13 @@
         { "from": "P1", "to": "P2", "prof": [[0.06, 0], [0.22, 0.28], [0.75, 0.42], [1, 0.48]] },
         { "from": "P3", "to": "P4", "prof": [[0, 0.45], [0.5, 0.5], [0.88, 0.6], [0.95, 0.5], [0.99, 0]] }
       ],
+      "westScale": 0.62,
+      "overflowSketch": { "toward": "P-5", "path": [[0, 0], [4.0, -2.55], [3.95, -3.1]], "blob": 0.4 },
+      "p5Drain": { "at": "P-5", "toward": "P-4", "solid": [[0, 0], [-0.12, -0.5], [0.1, -0.66], [0.85, -0.7]], "dashed": [[0.95, -0.7], [2.85, -0.76]] },
+      "visitorSketch": { "to": [-1.25, -1.3], "w": 0.6 },
       "auxExtendW": 1.7,
       "stubs": [
-        { "at": "P-5", "away": "P-4", "len": 3.2, "dy": -0.05, "h": 0.75 },
+        { "at": "P-5", "away": "P-4", "len": 2.6, "dy": -0.05, "h": 0.5 },
         { "at": "P9", "away": "P8", "len": 2.0, "open": true, "round": true }
       ],
       "waterEnd": { "from": "P8", "to": "P9", "t": 0.45 },
