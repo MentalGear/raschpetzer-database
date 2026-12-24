@@ -45,6 +45,11 @@
     "basis": "Brochure 2018 fig.4-2/4-3, fig.5-5, p.6, p.14-16, p.18, p.23, p.28, fig.5-24; site information panel",
     "author": "project team", "date": "2026-12-24"
   },
+  "pd-water-levels": {
+    "rationale": "Two water levels are kept apart on purpose, as separate fields (geology.groundwater), so that neither is 'corrected' to match the other. drainedLevel (the gallery floor) is the OPERATING state: once the qanat ran, it drained the water perched on the marl down to its channel (p.28, fig.5-24); the app's water line shows it. seepageLevel is the CONSTRUCTION-TIME state the diorama shows: while the gallery was being dug, water seeped in from fissures and stood on the top of the watertight marl, a few decimetres above the floor at P5 (under the fissured limestone band, p.23, fig.5-18). Both lie well below the base of the Luxembourg sandstone (li2Base); before the qanat, the table stood higher, at that base (p.14), which is the optional perched-table overlay.",
+    "basis": "Brochure 2018 p.14, p.23, p.28, fig.5-18, fig.5-24",
+    "author": "project team", "date": "2026-12-24"
+  },
   "pd-overflow-channel": {
     "rationale": "The P-4 overflow weir and its lateral (deviation) channel are documented in plan + cross-section (fig.5-11, fig.5-14) with a Ø 80 cm channel that carries ~80 m³/d when the main channel dams above ~12 cm. The brochure gives no georeferenced route for the lateral channel, so it is modeled SCHEMATICALLY as a short branch diverging from the main gallery at P-4 (shown only when the overflow-channel option is enabled), distinct from the main channel and from the higher, unconnected auxiliary dry channel (P-7A/P-5A).",
     "basis": "Brochure 2018 p.20, p.30, fig.5-11, fig.5-14",
