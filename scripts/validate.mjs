@@ -1,7 +1,7 @@
 // Validate the SSOT (data/*.json). Exits non-zero on any error.
 // Checks (priority order): referential integrity, status enum,
 // "documented ⇒ has source", range sanity, CRS validity.
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 
 const DIR = new URL('../data/', import.meta.url);
 const load = f => JSON.parse(readFileSync(new URL(f, DIR), 'utf8'));
@@ -195,10 +195,86 @@ if (g) {
   }
 }
 
+// --- Visitor layer: points of interest (poi.json) and the title tour (tour.json) ---
+// The app reads these by key and ignores what it does not know, so a misspelt key, a POI id
+// that no longer exists or a missing photo fails silently on screen. Checked here instead.
+{
+  const ROOT = new URL('../', import.meta.url);
+  const isNum = v => typeof v === 'number' && Number.isFinite(v);
+  // the town context (Walferdange / Helmsange): anything outside is a typo, not a place
+  const AREA = { south: 49.63, north: 49.70, west: 6.09, east: 6.20 };
+  const inArea = (lat, lon) => isNum(lat) && isNum(lon) && lat >= AREA.south && lat <= AREA.north && lon >= AREA.west && lon <= AREA.east;
+  const assetOk = (rel, where) => {
+    if (typeof rel !== 'string' || /^(https?:|data:)/.test(rel)) return;
+    if (!existsSync(new URL(rel, ROOT))) errs.push(`${where} → file not found: ${rel}`);
+  };
+
+  const POI_KEYS = new Set(['id', 'name', 'kind', 'icon', 'color', 'kiosk', 'geo', 'source', 'status', 'caption', 'description',
+    'note', 'tourPhoto', 'tourPhotoPlaceholder', 'tourPhotoCredit', 'site', 'lift', 'landmark', 'tour', 'buildingRadius', 'osm',
+    'floatingMarker', 'tourName', 'tourExpand', 'photo', 'photoCredit', 'photoUrl', 'anchorShaft']);
+  const pois = data.poi?.pois || [];
+  const poiIds = new Set();
+  for (const p of pois) {
+    const at = `poi "${p.id}"`;
+    if (typeof p.id !== 'string' || !/^[a-z0-9][a-z0-9-]*$/.test(p.id)) errs.push(`${at} → id must be lower-case letters, digits and dashes`);
+    if (poiIds.has(p.id)) errs.push(`${at} → duplicate id`);
+    poiIds.add(p.id);
+    for (const k of Object.keys(p)) if (!POI_KEYS.has(k)) errs.push(`${at} → unknown key "${k}" (add it to POI_KEYS in scripts/validate.mjs if it is new)`);
+    for (const k of ['name', 'kind', 'icon', 'source', 'status']) if (typeof p[k] !== 'string' || !p[k]) errs.push(`${at} → missing "${k}"`);
+    if (p.color != null && !/^#[0-9a-fA-F]{6}$/.test(p.color)) errs.push(`${at} → color "${p.color}" is not #rrggbb`);
+    // a POI sits at its own coordinates, or on a shaft
+    if (p.geo) { if (!inArea(p.geo.lat, p.geo.lon)) errs.push(`${at} → geo ${p.geo.lat}, ${p.geo.lon} is outside the Walferdange area`); }
+    else if (!p.anchorShaft) errs.push(`${at} → needs "geo" or "anchorShaft"`);
+    if (p.anchorShaft != null && !shaftIds.has(p.anchorShaft)) errs.push(`${at} → anchorShaft: unknown shaft "${p.anchorShaft}"`);
+    for (const k of ['tourPhoto', 'photo']) if (p[k] != null) assetOk(p[k], `${at}.${k}`);
+    for (const k of ['buildingRadius', 'lift']) if (p[k] != null && !(isNum(p[k]) && p[k] >= 0)) errs.push(`${at} → ${k} must be a number ≥ 0`);
+  }
+  if (pois.length && pois.filter(p => p.site).length !== 1) errs.push(`poi → exactly one POI must be the site ("site": true), found ${pois.filter(p => p.site).length}`);
+
+  const tour = data.tour || {};
+  const geoKey = (k, at) => {
+    if (!k || !inArea(k.lat, k.lon)) errs.push(`${at} → lat/lon missing or outside the Walferdange area`);
+    else if (k.agl != null && !isNum(k.agl)) errs.push(`${at} → agl must be a number (metres above ground)`);
+  };
+  for (const [name, P] of Object.entries(tour.paths || {})) {
+    const at = `tour.paths.${name}`;
+    if (!Array.isArray(P.keys) || P.keys.length < 2) { errs.push(`${at} → needs at least 2 keys`); continue; }
+    if (P.lookAt != null && !['site', 'keys'].includes(P.lookAt)) errs.push(`${at}.lookAt → "${P.lookAt}" (allowed: site, keys)`);
+    if (P.style != null && !['smooth', 'straight'].includes(P.style)) errs.push(`${at}.style → "${P.style}" (allowed: smooth, straight)`);
+    if (!(isNum(P.duration) && P.duration > 0)) errs.push(`${at}.duration → must be a number of seconds > 0`);
+    if (P.openLook) geoKey(P.openLook, `${at}.openLook`);
+    P.keys.forEach((k, i) => {
+      geoKey(k, `${at}.keys[${i}]`);
+      if (k.poiId != null && !poiIds.has(k.poiId)) errs.push(`${at}.keys[${i}].poiId → unknown POI "${k.poiId}"`);
+      if (k.poiId != null && !k.station) warns.push(`${at}.keys[${i}] → has a poiId but no "station" title, so the tour does not stop there`);
+    });
+  }
+  const townKeys = tour.paths?.town?.keys || [];
+  for (const name of ['walkway', 'walkwayParking']) {
+    const W = tour[name];
+    if (!W) continue;
+    const at = `tour.${name}`;
+    if (!Array.isArray(W.points) || W.points.length < 2) errs.push(`${at}.points → needs at least 2 points`);
+    else W.points.forEach((pt, i) => { if (!Array.isArray(pt) || !inArea(pt[0], pt[1])) errs.push(`${at}.points[${i}] → not a [lat, lon] in the Walferdange area`); });
+    for (const k of ['fromKey', 'toKey'])
+      if (W[k] != null && !(Number.isInteger(W[k]) && W[k] >= 0 && W[k] < townKeys.length))
+        errs.push(`${at}.${k} → ${W[k]} is not a key of tour.paths.town (0…${townKeys.length - 1})`);
+    if (W.fromKey != null && W.toKey != null && W.fromKey >= W.toKey) errs.push(`${at} → fromKey must come before toKey`);
+  }
+  if (tour.defaultTour != null) {
+    const T = tour.defaultTour;
+    if (!T || typeof T.name !== 'string' || !Array.isArray(T.spots) || !T.spots.length) errs.push('tour.defaultTour → needs a name and a non-empty "spots" list (the format of an exported tour)');
+    else T.spots.forEach((sp, i) => { if (!sp || !sp.cam || !sp.cam.pos) errs.push(`tour.defaultTour.spots[${i}] → missing cam.pos`); else geoKey(sp.cam.pos, `tour.defaultTour.spots[${i}].cam.pos`); });
+  }
+}
+
+// every data file says what it is: a top-level "_doc" string
+for (const [name, node] of Object.entries(data))
+  if (typeof node._doc !== 'string' || !node._doc.trim()) warns.push(`${name}.json → no top-level "_doc" (one line saying what the file holds)`);
+
 if (warns.length) console.warn('SSOT warnings:\n  ' + warns.join('\n  '));
 if (errs.length) {
   console.error(`\nSSOT validation FAILED (${errs.length}):\n  ` + errs.join('\n  ') + '\n');
   process.exit(1);
 }
 console.log(`SSOT valid ✓  (${files.length} files, ${shaftIds.size} shafts, ${sourceIds.size} sources)`);
-export { data };
