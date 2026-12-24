@@ -92,6 +92,12 @@
     "title": "Photo of shaft P2 (backfilled, in original state)",
     "note": "Corrected: fig 5-4 is a PHOTOGRAPH of P2, not a route/spacing plan. It was previously mis-cited as the source of modelPos spacing; the actual arrangement source is fig-3-1b."
   },
+  "fig-5-5": {
+    "type": "figure", "partOf": "brochure2018", "crm": "E36_Visual_Item",
+    "short": "Brochure 2018, fig. 5-5", "locator": "fig.5-5",
+    "title": "Measured vertical section of shaft P6 (Maquil / Werner)",
+    "note": "The only surveyed rock log of a shaft: rock top 371.55 m, massive sandstone ('Grès') down to 366.87 m, then marl beds (366.42-365.29, 365.09-364.90, 362.62-361.92, ~360.05) between sandstone beds, down to the gallery floor at 357.57 / 357.96 m."
+  },
   "fig-5-11": {
     "type": "figure", "partOf": "brochure2018", "crm": "E36_Visual_Item",
     "short": "Brochure 2018, fig. 5-11", "locator": "fig.5-11, p.21",
@@ -105,7 +111,8 @@
   "fig-5-24": {
     "type": "figure", "partOf": "brochure2018", "crm": "E36_Visual_Item",
     "short": "Brochure 2018, fig. 5-24", "locator": "fig.5-24, p.28",
-    "title": "Gallery near P7 with channel; floor at sandstone/marl boundary"
+    "title": "Gallery near P7 with channel; floor on the boundary between permeable marly sandstone and impermeable marl",
+    "note": "A local bed contact at floor level in the east section, ~9-10 m below the base of the Luxembourg sandstone (li2Base); not the base of the sandstone itself."
   },
   "fig-6-4": {
     "type": "figure", "partOf": "brochure2018", "crm": "E36_Visual_Item",
@@ -124,6 +131,16 @@
     "locator": "shaft detail drawings P-7A / P-5A / P-4",
     "title": "Surveyed shaft-floor elevations (m a.s.l.)",
     "note": "Source of REAL_FLOOR elevations P-7A 354.3, P-5A 357.5, P-4 355.4 m."
+  },
+  "ncs-luxembourg-formation": {
+    "type": "web",
+    "crm": "E31_Document",
+    "short": "NCS Belgium: Luxembourg Formation",
+    "title": "Luxembourg Formation (lithostratigraphic unit description)",
+    "publisher": "National Commission for Stratigraphy Belgium",
+    "url": "https://ncs.naturalsciences.be/luxembourg-formation",
+    "accessed": "2026-12-24",
+    "note": "The Luxembourg Sandstone lies on the Elvange Formation (Jamoigne facies: alternating marls and argillaceous limestones) — the 'marl and limestone strata' of fig.4-2."
   },
   "osm-qanat-shafts": {
     "type": "dataset",

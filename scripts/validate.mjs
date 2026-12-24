@@ -192,6 +192,30 @@ if (g) {
       if (diff > 2)
         warns.push(`constraint[floor-coherence]: ${s.id} surveyed floor ${s.floorElevM} m vs grade-line ${model.toFixed(1)} m (Δ${diff.toFixed(1)} m > 2)`);
     }
+
+    // li2-base: the base of the Luxembourg sandstone (geology.li2Base, read by the standard cross-
+    // section) must be given per shaft as numbers, lie ABOVE the gallery floor at every shaft it
+    // names (the gallery runs in the marl beds below it, p.14 / fig.4-2 / fig.5-5) and below the
+    // ground there. Floor: surveyed floorElevM, else LiDAR surface − documented depth, else the grade line.
+    const geo = data.geology?.geology;
+    const L = geo?.li2Base?.masl;
+    if (!L || typeof L !== 'object' || Object.keys(L).length < 2)
+      errs.push('constraint[li2-base]: geology.li2Base.masl missing (need the sandstone base, m a.s.l., at ≥ 2 shafts)');
+    else for (const [id, m] of Object.entries(L)) {
+      const s = byId[id];
+      if (!s) { errs.push(`constraint[li2-base]: geology.li2Base.masl.${id} → unknown shaft`); continue; }
+      if (typeof m !== 'number' || !Number.isFinite(m)) { errs.push(`constraint[li2-base]: ${id} = ${JSON.stringify(m)} is not a number`); continue; }
+      if (s.geo?.lon == null) { errs.push(`constraint[li2-base]: ${id} has no geo position to place it at`); continue; }
+      const floor = typeof s.floorElevM === 'number' ? s.floorElevM
+        : (typeof s.surfaceElevM === 'number' && typeof s.depthM === 'number') ? s.surfaceElevM - s.depthM : floorAtLon(s.geo.lon);
+      if (!(m > floor)) errs.push(`constraint[li2-base]: ${id} sandstone base ${m} m is not above the gallery floor (${floor.toFixed(1)} m)`);
+      if (typeof s.surfaceElevM === 'number' && m >= s.surfaceElevM) warns.push(`constraint[li2-base]: ${id} sandstone base ${m} m is at/above the ground (${s.surfaceElevM} m)`);
+    }
+    const SEC = geo?.section || {};
+    for (const k of ['waterLineBelowFloorM', 'li1BaseBelowFloorM', 'perchedMoundMaxM'])
+      if (!(typeof SEC[k] === 'number' && SEC[k] >= 0)) errs.push(`constraint[geo-section]: geology.section.${k} must be a number ≥ 0`);
+    if (typeof SEC.li1BaseBelowFloorM === 'number' && typeof SEC.waterLineBelowFloorM === 'number' && SEC.li1BaseBelowFloorM <= SEC.waterLineBelowFloorM)
+      errs.push('constraint[geo-section]: geology.section.li1BaseBelowFloorM must be deeper than waterLineBelowFloorM');
   }
 }
 

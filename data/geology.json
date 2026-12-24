@@ -1,5 +1,5 @@
 {
-  "_doc": "Stratigraphy + structure facts. Layer NAMES/codes/roles, the ~2% dip and the cited thickness/elevation ranges are facts (Brochure 2018 fig.4-2/4-3, p.6/14/15). RENDER CAVEAT (paradata pd-strata-render): the cross-section draws the sandstone/marl interface (= groundwater table ≈ gallery floor, fig.5-24) at its REAL elevation, but the weathered-cover / marl / keuper sub-thicknesses are approximate display values, NOT the cited ranges. Colours live in model-config.json, joined by `code`.",
+  "_doc": "Stratigraphy + structure facts. Layer NAMES/codes/roles, the ~2% dip and the cited thickness/elevation ranges are facts (Brochure 2018 fig.4-2/4-3, p.6/14/15). The base of the Luxembourg sandstone (li2Base) is a sourced per-shaft surface ~20-25 m below the plateau, 9-15 m ABOVE the gallery floor; the gallery runs in the marly sandstone / marl / limestone beds below it (paradata pd-strata-render). The standard cross-section reads li2Base, the section depths in `section` and the cover / ko thicknesses here; nothing about the strata is hard-coded. Colours live in model-config.json, joined by `code`.",
   "boardProfile": {
     "_doc": "ILLUSTRATIVE, NOT SURVEYED. The strata as the site's information panel draws them along the gallery, traced from that drawing — used only by the board look ('Detailed geology'); the standard look keeps the data-driven layers. As on the panel: the section's top edge (west of the plateau it runs down the hillside below the shaft heads; above it the hillside is shown), a beige soil cap, the light-blue water-bearing sandstone, and the teal marl down to the section's bottom edge. Registered to the shafts: each sample is [from, to, t, ground, cap, teal, base] — t = fraction of the way from shaft 'from' to shaft 'to' (in the drawing), and each boundary as a fraction of the local shaft frame (0 = the gallery floor, 1 = the shaft heads, both interpolated between the two shafts; negative = below the floor). cap null = no blue band (the soil sits on the marl). Read off the panel at 25-px steps (pixel sampling) and smoothed; west of P-1 the panel's sloping section edge is extrapolated. dripsM / dripFrac: period (m) and depth (fraction of the frame) of the cap's scalloped drips into the sandstone.",
     "source": "infoboard-raschpetzer", "status": "schematic",
@@ -64,10 +64,12 @@
         "thicknessRangeM": [30, 80], "elevationRangeMasl": [350, 400],
         "_prov": { "thicknessRangeM": { "loc": "p.6", "note": "country's main aquifer; at the horst crest the li2+li1 Liassic package digitises to ~50 m (fig.4-3)" },
                    "elevationRangeMasl": { "loc": "p.6" } } },
-      { "code": "li1", "name": "Sandy marl, marl & limestone beds (Lias)", "role": "aquitard",
+      { "code": "li1", "name": "Marly sandstone, marl & limestone beds (Lias)", "role": "aquitard",
+        "formation": "Elvange Formation (marls with limestone banks)",
         "liassicPackageM": 50,
         "source": "fig-4-3", "status": "reconstructed", "paradataRef": ["pd-geology-digitised"],
-        "_prov": { "name": { "loc": "fig.4-3" },
+        "_prov": { "name": { "loc": "fig.4-2 legend; fig.4-3", "note": "fig.4-2: 'sandstone marl, marl and limestone strata'; p.14: 'various strata of marl, marly sandstone and limestone'" },
+                   "formation": { "source": "ncs-luxembourg-formation", "note": "the Luxembourg Sandstone rests on the Elvange Formation (alternating marls and argillaceous limestones)" },
                    "liassicPackageM": { "source": "fig-4-3", "note": "digitised crest thickness of the whole Liassic package (li2 sandstone + li1 marl) above the Keuper, at the 20 m scale bar" } } },
       { "code": "ko", "name": "Mudstone & grey conglomeratic sandstone (Keuper)", "role": "impermeable",
         "thicknessM": 5,
@@ -80,6 +82,23 @@
         "_prov": { "name": { "loc": "fig.4-3" },
                    "thicknessMinM": { "source": "fig-4-3", "note": "digitised ≥44 m; base lies below the section, so this is a minimum" } } }
     ],
+    "li2Base": {
+      "_doc": "Base of the massive Luxembourg sandstone (the li2/li1 contact), m a.s.l. at each shaft; between shafts the app interpolates by longitude, beyond the first/last shaft it holds the end value, and it clips the surface to just under the weathered cover (so west of ~P0, where the hillside drops below it, there is no sandstone). It lies ~20-25 m below the plateau and 9-15 m above the gallery floor, dipping gently east (natural dip ~2% SE, p.14).",
+      "masl": { "P1": 370, "P2": 372, "P3": 372, "P4": 371, "P5": 370, "P6": 367, "P7": 368, "P8": 368, "P9": 367 },
+      "uncertaintyM": 3,
+      "source": "brochure2018", "status": "reconstructed", "paradataRef": ["pd-strata-render"],
+      "_prov": { "masl": { "loc": "p.14; fig.4-2; fig.5-5; p.16", "note": "p.14: Luxembourg sandstone 'up to a depth of about 20 m (fig.4-2)'; fig.4-2 read per shaft and normalised to each shaft's known depth (P5 ≈ 369.7); P6 = first marl bed in the measured log of fig.5-5 (366.87); P1 = sounding-gallery water 'scarcely above the base of the Luxembourg sandstone' (p.16); the site's information panel agrees within ~2 m. Best estimates, ±3 m." } }
+    },
+    "section": {
+      "_doc": "Display depths of the standard cross-section below the gallery floor (m). The water line marks the drained table at the gallery floor (the water perches on local marl beds the gallery follows, p.28); it is drawn this far under the floor line so it reads beside the gallery tube rather than through it. The base of the li1 marl band is anchored to the floor, so the Keuper below stays at the depth digitised from fig.4-3. perchedMoundMaxM: peak of the optional pre-construction (perched) water table above the water line.",
+      "waterLineBelowFloorM": 2,
+      "li1BaseBelowFloorM": 17,
+      "perchedMoundMaxM": 15,
+      "source": "fig-4-3", "status": "reconstructed", "paradataRef": ["pd-strata-render", "pd-geology-digitised"],
+      "_prov": { "waterLineBelowFloorM": { "source": "brochure2018", "loc": "p.28; fig.5-24", "note": "drained level = the gallery floor; display offset" },
+                 "li1BaseBelowFloorM": { "source": "fig-4-3", "note": "digitised marl/Keuper contact, ~17 m below the gallery floor" },
+                 "perchedMoundMaxM": { "source": "fig-4-2", "status": "schematic", "note": "peak of the illustrative pre-construction water table above the water line: fig.4-2 draws the water-table domes rising from gallery level ~15 m up into the sandstone" } }
+    },
     "structure": {
       "form": "horst",
       "note": "The Pëtschend is a central horst bounded N & S by ~E–W faults where strata are re-aligned vertically; some groundwater leaks along the faults to the Dauvebur (N) and Op der Rëll (S) springs.",
@@ -87,9 +106,14 @@
       "_prov": { "note": { "loc": "p.14; fig.4-3" } }
     },
     "groundwater": {
-      "accumulatesAt": "sandstone/marl interface", "flowDirection": "east (down-dip, to the mother shaft)",
+      "accumulatesAt": "sandstone/marl interface (the base of the Luxembourg sandstone, ~20-25 m below the plateau)",
+      "drainedLevel": "gallery floor",
+      "gallerySource": "fissures on both sides of the gallery, above local marl beds",
+      "flowDirection": "east (down-dip, to the mother shaft) before the qanat",
       "source": "brochure2018", "status": "documented",
-      "_prov": { "accumulatesAt": { "loc": "p.6; p.14" }, "flowDirection": { "loc": "p.14; fig.4-2" } }
+      "_prov": { "accumulatesAt": { "loc": "p.6; p.14" }, "drainedLevel": { "loc": "p.28; fig.5-24" },
+                 "gallerySource": { "loc": "p.28", "note": "water comes 'from natural fissures on both sides of the gallery above the sandstone/marl interface'" },
+                 "flowDirection": { "loc": "p.14; fig.4-2" } }
     }
   }
 }

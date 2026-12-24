@@ -10,7 +10,7 @@
     "coverSlabThicknessRangeCm": [6, 20],
     "ballastMaxThicknessCm": 60,
     "construction": "dry-masonry",
-    "floorFollows": "sandstone/marl boundary",
+    "floorFollows": "a local contact between permeable marly sandstone and impermeable marl (east section), 9-15 m below the base of the Luxembourg sandstone",
     "source": "brochure2018", "status": "documented", "paradataRef": ["pd-gallery-gradient"],
     "_prov": {
       "gradientPct": { "loc": "p.26", "note": "constant 0.1% (10 cm/100 m) from P9 to P-5, except two steps" },
@@ -20,7 +20,7 @@
       "waterFlowHeightRangeCm": { "loc": "p.28" },
       "coverSlabThicknessRangeCm": { "loc": "p.28" },
       "ballastMaxThicknessCm": { "loc": "p.28" },
-      "floorFollows": { "loc": "p.28; fig.5-24" }
+      "floorFollows": { "loc": "p.28; fig.5-24", "note": "fig.5-24 (near P7): the channel floor coincides with the boundary between permeable marly sandstone and impermeable marl; the base of the Luxembourg sandstone itself lies ~20-25 m below the plateau (p.14, geology.li2Base)" }
     },
     "steps": [
       { "id": "step-P6", "underShaft": "P6", "dropM": 1.2, "source": "brochure2018", "status": "documented",
