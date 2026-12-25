@@ -3,6 +3,7 @@
   "gallery": {
     "id": "raschpetzer-gallery", "crm": "E22_Human-Made_Object",
     "gradientPct": 0.1,
+    "floorAnchorShaft": "P-4",
     "channelStartFromP9M": 13,
     "channelHeightCm": 45,
     "channelWidthRangeCm": [12, 15],
@@ -14,6 +15,7 @@
     "source": "brochure2018", "status": "documented", "paradataRef": ["pd-gallery-gradient"],
     "_prov": {
       "gradientPct": { "loc": "p.26", "note": "constant 0.1% (10 cm/100 m) from P9 to P-5, except two steps" },
+      "floorAnchorShaft": { "status": "reconstructed", "note": "Where no floor was surveyed, the gallery floor is reconstructed from this shaft's surveyed floorElevM along the 0.1% grade plus the two steps (pd-gallery-gradient). Read by the app (floorMaslAtLon) and the validator, so the anchor is stated once." },
       "channelStartFromP9M": { "loc": "p.28", "note": "no channel for the first ~13 m from the east" },
       "channelHeightCm": { "loc": "p.28" },
       "channelWidthRangeCm": { "loc": "p.28" },

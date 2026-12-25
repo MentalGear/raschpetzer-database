@@ -191,15 +191,17 @@ export function validateFacts(dir = FACTS_DIR) {
       }
     }
 
-    // floor-coherence: a surveyed floorElevM must agree with the floor the app
-    // derives from the 0.1% grade line (anchored at P-4) + the two documented steps.
-    // Guards against a surveyed floor drifting out of sync with the rendered gallery.
-    // Replicates floorMaslAtLon() in index.html (anchor 355.4 masl at lon 6.148369).
-    if (gg && typeof gg.gradientPct === 'number') {
-      const SOUTH = 49.6618;                                    // GEO_BBOX.south
-      const ANCHOR = { lon: 6.148369, masl: 355.4 };            // P-4 surveyed
-      const mPerDegLon = 111320 * Math.cos(SOUTH * Math.PI / 180);
-      const byId = Object.fromEntries(shafts.map(s => [s.id, s]));
+    // floor-coherence: a surveyed floorElevM must agree with the reconstructed floor: the 0.1%
+    // grade line from the anchor shaft's surveyed floor (gallery.floorAnchorShaft) + the two
+    // documented steps. The app draws the gallery on the same line (floorMaslAtLon() in
+    // src/geodata.js reads the same fields), so this also guards the rendered gallery.
+    const byId = Object.fromEntries(shafts.map(s => [s.id, s]));
+    const anchor = byId[gg?.floorAnchorShaft];
+    if (gg && !(anchor && typeof anchor.floorElevM === 'number' && anchor.geo?.lon != null))
+      errs.push(`constraint[floor-anchor]: gallery.floorAnchorShaft "${gg.floorAnchorShaft}" must name a shaft with a surveyed floorElevM and a geo position`);
+    else if (gg && typeof gg.gradientPct === 'number') {
+      const ANCHOR = { lon: anchor.geo.lon, masl: anchor.floorElevM };
+      const mPerDegLon = 111320 * Math.cos(anchor.geo.lat * Math.PI / 180);
       const floorAtLon = lon => {
         let e = ANCHOR.masl + (gg.gradientPct / 100) * (lon - ANCHOR.lon) * mPerDegLon;
         for (const step of gg.steps || []) {                    // floor is higher east of each step
@@ -264,7 +266,7 @@ export function validateFacts(dir = FACTS_DIR) {
 
   // every fact file says what it is: a top-level "_doc" string
   for (const [name, node] of Object.entries(data))
-    if (typeof node._doc !== 'string' || !node._doc.trim()) warns.push(`${name}.json → no top-level "_doc" (one line saying what the file holds)`);
+    if (typeof node._doc !== 'string' || !node._doc.trim()) errs.push(`${name}.json → no top-level "_doc" (one line saying what the file holds)`);
 
   return { data, ids, errs, warns };
 }

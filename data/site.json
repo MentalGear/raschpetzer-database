@@ -1,4 +1,5 @@
 {
+  "_doc": "Site-level facts: the dataset's FAIR metadata (version, licence, citation), the CRS registry every crs field must name, the headline characteristics of the qanat (site), the Roman villa below the plateau, the named regions and the timeline of construction, use and excavation.",
   "dataset": {
     "identifier": "raschpetzer-qanat-ssot",
     "title": "Raschpëtzer Qanat — Single Source of Truth dataset",

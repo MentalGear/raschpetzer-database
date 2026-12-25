@@ -23,7 +23,7 @@ for (const [name, node] of Object.entries(render)) checkRefs(node, `render/${nam
 
 // every render file says what it is: a top-level "_doc" string
 for (const [name, node] of Object.entries(render))
-  if (typeof node._doc !== 'string' || !node._doc.trim()) warns.push(`render/${name}.json → no top-level "_doc" (one line saying what the file holds)`);
+  if (typeof node._doc !== 'string' || !node._doc.trim()) errs.push(`render/${name}.json → no top-level "_doc" (one line saying what the file holds)`);
 
 // --- Visitor layer: POI presentation (render/poi.json) and the title tour (render/tour.json) ---
 // The app reads these by key and ignores what it does not know, so a misspelt key, a POI id
