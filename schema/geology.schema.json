@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MentalGear/raschpetzer-database/main/schema/geology.schema.json",
+  "title": "geology.json",
+  "description": "The strata (top to bottom), the base of the Luxembourg sandstone per shaft, the standard cross-section depths, the horst structure and the groundwater.",
+  "type": "object",
+  "properties": {
+    "_doc": {
+      "$ref": "defs.schema.json#/$defs/doc"
+    },
+    "geology": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "defs.schema.json#/$defs/id"
+        },
+        "crm": {
+          "$ref": "defs.schema.json#/$defs/crm"
+        },
+        "strataDipPct": {
+          "type": "number"
+        },
+        "dipDirection": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "defs.schema.json#/$defs/sourceId"
+        },
+        "status": {
+          "$ref": "defs.schema.json#/$defs/status"
+        },
+        "paradataRef": {
+          "$ref": "defs.schema.json#/$defs/paradataRef"
+        },
+        "_prov": {
+          "$ref": "defs.schema.json#/$defs/prov"
+        },
+        "strata": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "defs.schema.json#/$defs/record"
+              }
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+$"
+              },
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "formation": {
+                "type": "string"
+              },
+              "thicknessRangeM": {
+                "$ref": "defs.schema.json#/$defs/range"
+              },
+              "elevationRangeMasl": {
+                "$ref": "defs.schema.json#/$defs/range"
+              },
+              "thicknessM": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "thicknessMinM": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "liassicPackageM": {
+                "type": "number"
+              },
+              "thicknessAtShaftM": {
+                "type": "object",
+                "propertyNames": {
+                  "$ref": "defs.schema.json#/$defs/shaftId"
+                },
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              "marlBedsMasl": {
+                "type": "array",
+                "items": {
+                  "$ref": "defs.schema.json#/$defs/range"
+                }
+              }
+            },
+            "required": [
+              "code",
+              "name",
+              "role"
+            ]
+          }
+        },
+        "li2Base": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "defs.schema.json#/$defs/record"
+            }
+          ],
+          "properties": {
+            "masl": {
+              "type": "object",
+              "propertyNames": {
+                "$ref": "defs.schema.json#/$defs/shaftId"
+              },
+              "additionalProperties": {
+                "type": "number"
+              },
+              "minProperties": 2
+            },
+            "uncertaintyM": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "masl",
+            "source",
+            "status"
+          ]
+        },
+        "section": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "defs.schema.json#/$defs/record"
+            }
+          ],
+          "properties": {
+            "waterLineBelowFloorM": {
+              "type": "number",
+              "minimum": 0
+            },
+            "li1BaseBelowFloorM": {
+              "type": "number",
+              "minimum": 0
+            },
+            "perchedMoundMaxM": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "waterLineBelowFloorM",
+            "li1BaseBelowFloorM",
+            "perchedMoundMaxM"
+          ]
+        },
+        "structure": {
+          "$ref": "defs.schema.json#/$defs/record"
+        },
+        "groundwater": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "defs.schema.json#/$defs/record"
+            }
+          ],
+          "properties": {
+            "seepageLevelAboveFloorM": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "status",
+        "strata",
+        "li2Base",
+        "section"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "_doc",
+    "geology"
+  ],
+  "additionalProperties": false
+}

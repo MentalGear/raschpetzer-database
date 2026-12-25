@@ -1,0 +1,1 @@
+{ "description": "A gallery grade far steeper than the documented 0.1 %.", "edits": [{ "file": "gallery", "path": ["gallery", "gradientPct"], "set": 2 }], "expect": ["constraint[near-level-gallery]"] }

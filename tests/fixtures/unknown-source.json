@@ -1,0 +1,1 @@
+{ "description": "A source id that is not in sources.json.", "edits": [{ "file": "shafts", "path": ["shafts", {"id": "P5"}, "source"], "set": "brochure2019" }], "expect": ["unknown source id \"brochure2019\""] }

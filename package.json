@@ -1,0 +1,18 @@
+{
+  "name": "raschpetzer-database",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "The Raschpëtzer qanat's facts with their sources: one cited, validated dataset for the 3D app, the guide and the demo.",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node tests/run.mjs",
+    "docs": "node scripts/build-docs.mjs",
+    "check": "npm run validate && npm test && node scripts/build-docs.mjs --check"
+  },
+  "devDependencies": {
+    "ajv": "8.17.1"
+  },
+  "engines": { "node": ">=20" }
+}

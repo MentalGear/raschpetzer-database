@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MentalGear/raschpetzer-database/main/schema/gallery.schema.json",
+  "title": "gallery.json",
+  "description": "The gallery (the tunnel) and its channel: grade, steps, sections, research status, the auxiliary and overflow channels and documented shaft spacings.",
+  "type": "object",
+  "properties": {
+    "_doc": {
+      "$ref": "defs.schema.json#/$defs/doc"
+    },
+    "gallery": {
+      "$ref": "#/$defs/gallery"
+    }
+  },
+  "required": [
+    "_doc",
+    "gallery"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "gallery": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "defs.schema.json#/$defs/id"
+        },
+        "crm": {
+          "$ref": "defs.schema.json#/$defs/crm"
+        },
+        "gradientPct": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "floorAnchorShaft": {
+          "$ref": "defs.schema.json#/$defs/shaftId"
+        },
+        "channelStartFromP9M": {
+          "type": "number"
+        },
+        "channelHeightCm": {
+          "type": "number"
+        },
+        "channelWidthRangeCm": {
+          "$ref": "defs.schema.json#/$defs/range"
+        },
+        "waterFlowHeightRangeCm": {
+          "$ref": "defs.schema.json#/$defs/range"
+        },
+        "coverSlabThicknessRangeCm": {
+          "$ref": "defs.schema.json#/$defs/range"
+        },
+        "ballastMaxThicknessCm": {
+          "type": "number"
+        },
+        "construction": {
+          "type": "string"
+        },
+        "floorFollows": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "defs.schema.json#/$defs/sourceId"
+        },
+        "status": {
+          "$ref": "defs.schema.json#/$defs/status"
+        },
+        "paradataRef": {
+          "$ref": "defs.schema.json#/$defs/paradataRef"
+        },
+        "_prov": {
+          "$ref": "defs.schema.json#/$defs/prov"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "defs.schema.json#/$defs/record"
+              }
+            ],
+            "properties": {
+              "underShaft": {
+                "$ref": "defs.schema.json#/$defs/shaftId"
+              },
+              "dropM": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "id",
+              "underShaft",
+              "dropM"
+            ]
+          }
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "$ref": "defs.schema.json#/$defs/shaftId"
+              },
+              "to": {
+                "$ref": "defs.schema.json#/$defs/shaftId"
+              },
+              "host": {
+                "type": "string"
+              },
+              "profile": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "_sectionsProv": {
+          "$ref": "defs.schema.json#/$defs/provEntry"
+        },
+        "researchStatus": {
+          "type": "object",
+          "properties": {
+            "_prov": {
+              "$ref": "defs.schema.json#/$defs/provEntry"
+            },
+            "_provNoMarker": {
+              "$ref": "defs.schema.json#/$defs/provEntry"
+            },
+            "exploredSegments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "from",
+                  "to",
+                  "explored"
+                ]
+              }
+            },
+            "constructionWorkDefault": {
+              "type": "boolean"
+            },
+            "constructionWorkNoMarker": {
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/shaftId"
+              }
+            },
+            "constructionWorkExceptions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "shaft"
+                ]
+              }
+            },
+            "shaftExplored": {
+              "type": "object",
+              "propertyNames": {
+                "anyOf": [
+                  {
+                    "const": "_doc"
+                  },
+                  {
+                    "$ref": "defs.schema.json#/$defs/shaftId"
+                  }
+                ]
+              }
+            },
+            "shaftCollarDepthM": {
+              "type": "object"
+            },
+            "shaftSpecial": {
+              "type": "object"
+            },
+            "_doc": {
+              "$ref": "defs.schema.json#/$defs/doc"
+            },
+            "source": {
+              "$ref": "defs.schema.json#/$defs/sourceId"
+            },
+            "status": {
+              "$ref": "defs.schema.json#/$defs/status"
+            },
+            "paradataRef": {
+              "$ref": "defs.schema.json#/$defs/paradataRef"
+            }
+          },
+          "description": "Which stretches and shafts are explored (fig.6-4). Its _prov is one entry for the whole block, not a per-field map.",
+          "additionalProperties": false
+        },
+        "auxiliaryChannel": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "defs.schema.json#/$defs/record"
+            }
+          ],
+          "properties": {
+            "shafts": {
+              "type": "array",
+              "items": {
+                "$ref": "defs.schema.json#/$defs/shaftId"
+              }
+            }
+          }
+        },
+        "overflowChannel": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "defs.schema.json#/$defs/record"
+            }
+          ],
+          "properties": {
+            "atShaft": {
+              "$ref": "defs.schema.json#/$defs/shaftId"
+            },
+            "diameterCm": {
+              "type": "number"
+            },
+            "triggerLevelCm": {
+              "type": "number"
+            },
+            "divertedFlowM3PerDay": {
+              "type": "number"
+            },
+            "surfaceOutlet": {
+              "$ref": "defs.schema.json#/$defs/record"
+            }
+          }
+        },
+        "documentedDistances": {
+          "type": "object",
+          "properties": {
+            "_doc": {
+              "$ref": "defs.schema.json#/$defs/doc"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "allOf": [
+                  {
+                    "$ref": "defs.schema.json#/$defs/record"
+                  }
+                ],
+                "properties": {
+                  "from": {
+                    "$ref": "defs.schema.json#/$defs/id"
+                  },
+                  "to": {
+                    "$ref": "defs.schema.json#/$defs/id"
+                  },
+                  "distanceM": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "approx": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "from",
+                  "to",
+                  "distanceM"
+                ]
+              }
+            }
+          },
+          "required": [
+            "items"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "gradientPct",
+        "floorAnchorShaft",
+        "source",
+        "status",
+        "_prov",
+        "steps"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

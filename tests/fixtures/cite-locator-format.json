@@ -1,0 +1,1 @@
+{ "description": "A locator outside the one format.", "edits": [{ "file": "shafts", "path": ["shafts", {"id": "P5"}, "_prov", "depthM", "loc"], "set": "page 9" }], "expect": ["citation[locator-format]: shafts.shafts[P5]._prov.depthM.loc = \"page 9\""] }

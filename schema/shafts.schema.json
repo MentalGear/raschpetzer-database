@@ -1,0 +1,289 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MentalGear/raschpetzer-database/main/schema/shafts.schema.json",
+  "title": "shafts.json",
+  "description": "The qanat's shafts, documented and inferred, west to east by 'order'.",
+  "type": "object",
+  "properties": {
+    "_doc": {
+      "$ref": "defs.schema.json#/$defs/doc"
+    },
+    "shafts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/shaft"
+      }
+    }
+  },
+  "required": [
+    "_doc",
+    "shafts"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "shaft": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "defs.schema.json#/$defs/shaftId"
+        },
+        "crm": {
+          "$ref": "defs.schema.json#/$defs/crm"
+        },
+        "order": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "role": {
+          "enum": [
+            "main",
+            "auxiliary",
+            "mother",
+            "not-excavated",
+            "postulated"
+          ]
+        },
+        "modelPos": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Schematic layout position (procedural mode only); not a physical coordinate.",
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "z": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "z"
+          ],
+          "additionalProperties": false
+        },
+        "position": {
+          "type": "object",
+          "properties": {
+            "crm": {
+              "$ref": "defs.schema.json#/$defs/crm"
+            },
+            "crs": {
+              "$ref": "defs.schema.json#/$defs/crsId"
+            },
+            "status": {
+              "$ref": "defs.schema.json#/$defs/status"
+            },
+            "source": {
+              "$ref": "defs.schema.json#/$defs/sourceId"
+            },
+            "paradataRef": {
+              "$ref": "defs.schema.json#/$defs/paradataRef"
+            },
+            "isSchematic": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "geo": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "allOf": [
+                {
+                  "$ref": "defs.schema.json#/$defs/latLon"
+                }
+              ],
+              "properties": {
+                "lat": true,
+                "lon": true,
+                "crs": true,
+                "status": true,
+                "note": true,
+                "luref": {
+                  "$ref": "defs.schema.json#/$defs/range"
+                },
+                "measuredAt": {
+                  "type": "string"
+                }
+              },
+              "unevaluatedProperties": false
+            }
+          ]
+        },
+        "depthM": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "floorElevM": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "floorElevCrs": {
+          "$ref": "defs.schema.json#/$defs/crsId"
+        },
+        "surfaceElevM": {
+          "type": "number"
+        },
+        "surfaceElevCrs": {
+          "$ref": "defs.schema.json#/$defs/crsId"
+        },
+        "diameterM": {
+          "oneOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "$ref": "defs.schema.json#/$defs/range"
+            }
+          ]
+        },
+        "notes": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "defs.schema.json#/$defs/sourceId"
+        },
+        "status": {
+          "$ref": "defs.schema.json#/$defs/status"
+        },
+        "paradataRef": {
+          "$ref": "defs.schema.json#/$defs/paradataRef"
+        },
+        "_prov": {
+          "$ref": "defs.schema.json#/$defs/prov"
+        },
+        "geoConfidence": {
+          "$ref": "defs.schema.json#/$defs/confidence"
+        },
+        "dates": {
+          "type": "object",
+          "properties": {
+            "builtAD": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "excavatedAD": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "rediscoveredAD": {
+              "type": "integer"
+            },
+            "campaign": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "surfaceState": {
+          "type": "string"
+        },
+        "surfaceCase": {
+          "type": "boolean"
+        },
+        "existence": {
+          "type": "string"
+        },
+        "confidence": {
+          "$ref": "defs.schema.json#/$defs/confidence"
+        },
+        "soundingGallery": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "defs.schema.json#/$defs/id"
+            },
+            "crm": {
+              "$ref": "defs.schema.json#/$defs/crm"
+            },
+            "depthM": {
+              "type": "number"
+            },
+            "heightAboveMainFloorM": {
+              "type": "number"
+            },
+            "orientation": {
+              "type": "string"
+            },
+            "hasChannel": {
+              "type": "boolean"
+            },
+            "extentM": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "schematicExtentM": {
+              "type": "number"
+            },
+            "purpose": {
+              "type": "string"
+            },
+            "source": {
+              "$ref": "defs.schema.json#/$defs/sourceId"
+            },
+            "status": {
+              "$ref": "defs.schema.json#/$defs/status"
+            },
+            "paradataRef": {
+              "$ref": "defs.schema.json#/$defs/paradataRef"
+            },
+            "note": {
+              "type": "string"
+            },
+            "_prov": {
+              "$ref": "defs.schema.json#/$defs/prov"
+            }
+          },
+          "required": [
+            "id",
+            "source",
+            "status"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "crm",
+        "order",
+        "role",
+        "position",
+        "depthM",
+        "notes",
+        "source",
+        "status",
+        "_prov",
+        "dates"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

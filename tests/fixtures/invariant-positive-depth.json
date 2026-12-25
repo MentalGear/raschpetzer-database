@@ -1,0 +1,1 @@
+{ "description": "A negative shaft depth.", "edits": [{ "file": "shafts", "path": ["shafts", {"id": "P5"}, "depthM"], "set": -3 }], "expect": ["constraint[positive-depth]: P5"] }

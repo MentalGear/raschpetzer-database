@@ -1,0 +1,1 @@
+{ "description": "Fixing a value listed in citation-exceptions.json without removing its exception.", "edits": [{ "file": "site", "path": ["villa", "reconstruction", "finds", {"id": "h"}, "loc"], "set": "p.115" }], "expect": ["citation-exceptions.json: \"locator-format\" site.villa.reconstruction.finds[h].loc no longer matches"] }

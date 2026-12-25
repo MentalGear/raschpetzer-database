@@ -1,0 +1,1 @@
+{ "description": "A key the shaft schema does not know (a render key leaking into the facts).", "edits": [{ "file": "shafts", "path": ["shafts", {"id": "P5"}, "colour"], "set": "#ff0000" }], "expect": ["schema: shafts.shafts.", "additional properties \"colour\""] }

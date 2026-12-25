@@ -1,0 +1,1 @@
+{ "description": "A surveyed floor outside the near-level corridor.", "edits": [{ "file": "shafts", "path": ["shafts", {"id": "P-4"}, "floorElevM"], "set": 300 }], "expect": ["constraint[floor-band]: P-4"] }
