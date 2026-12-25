@@ -189,9 +189,9 @@
       { "id": "rediscovery", "label": "Gallery rediscovered (P5 base, 3 Oct 1986)", "kind": "rediscovery", "fromAD": 1986, "toAD": 1986,
         "_prov": { "fromAD": { "loc": "p.8-9", "note": "EFCO from 4 Aug 1986; gallery reached 3 Oct 1986" } } },
       { "id": "explore-east", "label": "Eastern gallery explored (P3→P9)", "kind": "exploration", "fromAD": 1987, "toAD": 1991,
-        "_prov": { "fromAD": { "loc": "p.12; fig.3-1", "note": "P8 oak beam (114 AD) found by 1991" } } },
+        "_prov": { "fromAD": { "loc": "p.10-11; fig.3-1", "note": "P8 oak beam (114 AD) found by 1991" } } },
       { "id": "explore-west", "label": "Western continuation (→P-7A)", "kind": "exploration", "fromAD": 1992, "toAD": 2000,
-        "_prov": { "fromAD": { "loc": "p.12; fig.3-1" } } }
+        "_prov": { "fromAD": { "loc": "p.10; p.12; fig.3-1" } } }
     ]
   }
 }

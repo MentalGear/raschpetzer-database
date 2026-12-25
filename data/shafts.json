@@ -157,12 +157,12 @@
       },
       "depthM": null,
       "floorElevM": null,
-      "notes": "Yellow-sand filled; channel found at 10 m. Site of the 'geological accident': the channel floor is breached and the water is lost into limestone fissures; when it happened is unclear, possibly in Roman times. The breach area is now protected by a modern concrete structure and the shaft was rebuilt in concrete elements (modern site protection, not a Roman repair).",
+      "notes": "Yellow-sand filled; channel found at 10 m. Site of the 'geological accident': the channel floor is breached and the water is lost into limestone fissures, as it still is today. When the breach happened is unclear, possibly already in Roman times (p.12, p.23); remains of a presumed attempted Roman repair are on show at the spot (p.32). All the concrete here is modern: a structure protecting the breach area, the shaft rebuilt in concrete elements, and the 17 m visitor gallery (p.20-21, p.32). It is not a Roman repair.",
       "source": "brochure2018",
       "status": "documented",
       "_prov": {
         "notes": {
-          "loc": "p.12; p.20-21; p.23"
+          "loc": "p.12; p.20-21; p.23; p.32"
         },
         "geo": {
           "source": "osm-qanat-shafts",

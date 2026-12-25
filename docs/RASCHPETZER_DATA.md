@@ -80,7 +80,7 @@ Dataset 1.0.0 · CC-BY-4.0.
 
 - **P-7A** — Auxiliary debris-filled drop-shaft ~25 m NW of P-5; rubble backfill from 3 m depth, +3 m deeper; dry channel, restored to original state. [Brochure 2018]
 - **P-5A** — Auxiliary shaft ~30 m N of P-4; dry channel at 8 m, 2 m higher than the main channel, so never connected to it; dug in marl, sand-filled. [Brochure 2018]
-- **P-5** — Yellow-sand filled; channel found at 10 m. Site of the 'geological accident': the channel floor is breached and the water is lost into limestone fissures; when it happened is unclear, possibly in Roman times. The breach area is now protected by a modern concrete structure and the shaft was rebuilt in concrete elements (modern site protection, not a Roman repair). [Brochure 2018 p.12; p.20-21; p.23]
+- **P-5** — Yellow-sand filled; channel found at 10 m. Site of the 'geological accident': the channel floor is breached and the water is lost into limestone fissures, as it still is today. When the breach happened is unclear, possibly already in Roman times (p.12, p.23); remains of a presumed attempted Roman repair are on show at the spot (p.32). All the concrete here is modern: a structure protecting the breach area, the shaft rebuilt in concrete elements, and the 17 m visitor gallery (p.20-21, p.32). It is not a Roman repair. [Brochure 2018 p.12; p.20-21; p.23; p.32]
 - **P-4** — Dry-stone lined (0.8 m wall, 3 concentric rows); base widened to 1.4 m cone; overflow weir diverts water to a lateral channel when the level exceeds 12 cm. [Brochure 2018 p.20; fig.5-11]
 - **P-1** — Circular shaft in marl, sand-filled; secured with concrete segments; not used for access. [Brochure 2018 p.20]
 - **P0** — Marked only with a surface panel; not excavated. [Brochure 2018 p.20]
