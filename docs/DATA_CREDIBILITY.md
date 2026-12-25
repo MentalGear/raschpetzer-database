@@ -1,7 +1,7 @@
 # Data credibility & the georeferenced-reconstruction decision
 
 *Decision record — 2026-07-02. Companion to `data/paradata.json` (`pd-source-precedence`,
-`pd-osm-georef`) and the validation gate in `scripts/validate.mjs`.*
+`pd-osm-georef`) and the validation gate in `scripts/validate-facts.mjs`.*
 
 ## The question
 
@@ -67,7 +67,7 @@ Rebuild the GeoData model **georeferenced**:
 
 ## Derived invariants (the gate) — and why this is the right approach
 
-We turn the trusted facts into **machine-checked invariants** in `scripts/validate.mjs`, run in
+We turn the trusted facts into **machine-checked invariants** in `scripts/validate-facts.mjs`, run in
 CI/`bake`. This is the right approach because it (a) encodes *why* we trust each number next to
 the number, (b) prevents regressions of the exact bugs we hit (valley-floating gallery, wavy
 tunnel), and (c) fails loudly if a re-sample or edit drifts from the corroborated facts. Each
