@@ -1,0 +1,1 @@
+{ "description": "A documented number from the brochure with no page or figure.", "edits": [{ "file": "shafts", "path": ["shafts", {"id": "P5"}, "_prov", "depthM", "loc"], "delete": true }], "expect": ["citation[documented-number]: shafts.shafts[P5].depthM"] }

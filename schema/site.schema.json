@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MentalGear/raschpetzer-database/main/schema/site.schema.json",
+  "title": "site.json",
+  "description": "Dataset metadata, the CRS registry, the site's headline characteristics, the Roman villa, the named regions and the timeline.",
+  "type": "object",
+  "properties": {
+    "_doc": {
+      "$ref": "defs.schema.json#/$defs/doc"
+    },
+    "dataset": {
+      "type": "object",
+      "properties": {
+        "identifier": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "license": {
+          "type": "string"
+        },
+        "created": {
+          "$ref": "defs.schema.json#/$defs/isoDate"
+        },
+        "modified": {
+          "$ref": "defs.schema.json#/$defs/isoDate"
+        },
+        "creators": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "citation": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "identifier",
+        "title",
+        "version",
+        "license"
+      ],
+      "additionalProperties": false
+    },
+    "crsRegistry": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "unit"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "site": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "defs.schema.json#/$defs/record"
+        }
+      ],
+      "properties": {
+        "channelLengthM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "channelExploredM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "shaftCountKnown": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "shaftDepthRangeM": {
+          "$ref": "defs.schema.json#/$defs/range"
+        },
+        "shaftDiameterRangeM": {
+          "$ref": "defs.schema.json#/$defs/range"
+        },
+        "galleryWidthRangeM": {
+          "$ref": "defs.schema.json#/$defs/range"
+        },
+        "galleryHeightRangeM": {
+          "$ref": "defs.schema.json#/$defs/range"
+        },
+        "avgFlowM3PerDay": {
+          "type": "number"
+        },
+        "totalElevationDifferentialM": {
+          "type": "number"
+        },
+        "servicePeriod": {
+          "type": "object",
+          "properties": {
+            "fromAD": {
+              "type": "integer"
+            },
+            "toAD": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "fromAD",
+            "toAD"
+          ],
+          "additionalProperties": false
+        },
+        "datingBeamOuterRingAD": {
+          "type": "integer"
+        },
+        "datingBeamFellingAD": {
+          "type": "integer"
+        },
+        "flowDirection": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "source",
+        "status",
+        "_prov",
+        "servicePeriod"
+      ]
+    },
+    "villa": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "defs.schema.json#/$defs/record"
+        }
+      ],
+      "properties": {
+        "geo": {
+          "$ref": "defs.schema.json#/$defs/latLon"
+        },
+        "confidence": {
+          "$ref": "defs.schema.json#/$defs/confidence"
+        },
+        "reconstruction": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "$ref": "defs.schema.json#/$defs/status"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "status"
+      ]
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "defs.schema.json#/$defs/record"
+          }
+        ],
+        "required": [
+          "id",
+          "name",
+          "source",
+          "status"
+        ]
+      }
+    },
+    "timeline": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "defs.schema.json#/$defs/record"
+        }
+      ],
+      "properties": {
+        "spanAD": {
+          "$ref": "defs.schema.json#/$defs/range"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "defs.schema.json#/$defs/record"
+              }
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "build",
+                  "use",
+                  "dormant",
+                  "rediscovery",
+                  "investigation",
+                  "exploration"
+                ]
+              },
+              "fromAD": {
+                "type": "integer"
+              },
+              "toAD": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "kind",
+              "fromAD",
+              "toAD"
+            ]
+          }
+        }
+      },
+      "required": [
+        "spanAD",
+        "events",
+        "source",
+        "status"
+      ]
+    }
+  },
+  "required": [
+    "_doc",
+    "dataset",
+    "crsRegistry",
+    "site",
+    "timeline"
+  ],
+  "additionalProperties": false
+}

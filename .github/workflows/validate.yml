@@ -1,0 +1,28 @@
+name: Validate
+
+# Every pull request and every push to main: the facts against their schemas, the citation rules
+# and the credibility invariants; the validator's own tests (fixtures that must fail); and the
+# generated docs/RASCHPETZER_DATA.md must be what the data produces. Consumers pin commits of
+# main, so a commit on main is always a validated one.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm ci
+      - name: Validate the facts (schemas, citations, invariants)
+        run: npm run validate
+      - name: Validator tests (fixtures that must fail)
+        run: npm test
+      - name: The generated docs are up to date
+        run: node scripts/build-docs.mjs --check

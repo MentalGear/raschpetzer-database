@@ -1,0 +1,1 @@
+{ "description": "A range with min > max.", "edits": [{ "file": "site", "path": ["site", "shaftDepthRangeM"], "set": [40, 5] }], "expect": ["site.site.shaftDepthRangeM → bad range"] }

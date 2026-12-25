@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MentalGear/raschpetzer-database/main/schema/poi.schema.json",
+  "title": "poi.json",
+  "description": "Visitor points of interest as places (facts only). How a consumer draws them (icon, colour, photos) is its own render config.",
+  "type": "object",
+  "properties": {
+    "_doc": {
+      "$ref": "defs.schema.json#/$defs/doc"
+    },
+    "pois": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/poi"
+      }
+    }
+  },
+  "required": [
+    "_doc",
+    "pois"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "poi": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "geo": {
+          "$ref": "defs.schema.json#/$defs/latLon"
+        },
+        "source": {
+          "$ref": "defs.schema.json#/$defs/sourceId"
+        },
+        "status": {
+          "$ref": "defs.schema.json#/$defs/status"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "osm": {
+          "type": "string",
+          "pattern": "^(node|way|relation)/[0-9]+$"
+        },
+        "anchorShaft": {
+          "$ref": "defs.schema.json#/$defs/shaftId"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "source",
+        "status"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "geo"
+          ]
+        },
+        {
+          "required": [
+            "anchorShaft"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    }
+  }
+}

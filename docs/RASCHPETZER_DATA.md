@@ -1,4 +1,4 @@
-<!-- GENERATED from data/*.json by scripts/bake.mjs — DO NOT EDIT. Run `bun run bake`. -->
+<!-- GENERATED from data/*.json by scripts/build-docs.mjs — DO NOT EDIT. Run `npm run docs`. -->
 
 # Raschpëtzer Qanat — Knowledge Base (generated)
 

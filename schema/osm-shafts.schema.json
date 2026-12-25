@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MentalGear/raschpetzer-database/main/schema/osm-shafts.schema.json",
+  "title": "osm-shafts.json",
+  "description": "The OpenStreetMap qanat-shaft nodes as retrieved, with the DEM elevation sampled at each and the shaft each is read as (mapsTo).",
+  "type": "object",
+  "properties": {
+    "_doc": {
+      "$ref": "defs.schema.json#/$defs/doc"
+    },
+    "_meta": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "defs.schema.json#/$defs/sourceId"
+        },
+        "retrievedVia": {
+          "type": "string"
+        },
+        "overpassQuery": {
+          "type": "string"
+        },
+        "accessed": {
+          "$ref": "defs.schema.json#/$defs/isoDate"
+        },
+        "license": {
+          "type": "string"
+        },
+        "crs": {
+          "$ref": "defs.schema.json#/$defs/crsId"
+        },
+        "demSampledFrom": {
+          "type": "string"
+        },
+        "caveats": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "source",
+        "accessed",
+        "license",
+        "crs"
+      ],
+      "additionalProperties": false
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "osmName": {
+            "type": "string"
+          },
+          "osmId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "demElevM": {
+            "type": "number"
+          },
+          "mapsTo": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "defs.schema.json#/$defs/shaftId"
+              }
+            ]
+          },
+          "confidence": {
+            "$ref": "defs.schema.json#/$defs/confidence"
+          }
+        },
+        "required": [
+          "osmName",
+          "osmId",
+          "lat",
+          "lon",
+          "mapsTo",
+          "confidence"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "_doc",
+    "_meta",
+    "nodes"
+  ],
+  "additionalProperties": false
+}

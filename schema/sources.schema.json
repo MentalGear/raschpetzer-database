@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MentalGear/raschpetzer-database/main/schema/sources.schema.json",
+  "title": "sources.json",
+  "description": "The source registry: every 'source' id in the data is a key here. Figures point to their document with partOf and carry their own locator.",
+  "type": "object",
+  "properties": {
+    "_doc": {
+      "$ref": "defs.schema.json#/$defs/doc"
+    }
+  },
+  "required": [
+    "_doc"
+  ],
+  "patternProperties": {
+    "^[a-z0-9][a-z0-9_-]*$": {
+      "$ref": "#/$defs/source"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "source": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "book",
+            "article",
+            "figure",
+            "leaflet",
+            "panel",
+            "dataset",
+            "web",
+            "field-observation",
+            "field-survey",
+            "field-remeasurement"
+          ]
+        },
+        "crm": {
+          "$ref": "defs.schema.json#/$defs/crm"
+        },
+        "short": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "year": {
+          "type": "integer"
+        },
+        "written": {
+          "type": "integer"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "isbn": {
+          "type": "string",
+          "pattern": "^[0-9][0-9‑-]{8,}[0-9Xx]$"
+        },
+        "edition": {
+          "type": "string"
+        },
+        "pages": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "accessed": {
+          "$ref": "defs.schema.json#/$defs/isoDate"
+        },
+        "accessedVia": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "rights": {
+          "type": "string"
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "sampling": {
+          "type": "string"
+        },
+        "resolution": {
+          "type": "string"
+        },
+        "partOf": {
+          "$ref": "defs.schema.json#/$defs/sourceId"
+        },
+        "locator": {
+          "$ref": "defs.schema.json#/$defs/locator"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "short",
+        "title"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "type": {
+            "const": "figure"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "partOf",
+          "locator"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{ "description": "A documented number with no source at any level.", "edits": [{ "file": "hydrology", "path": ["hydrology", "source"], "delete": true }], "expect": ["citation[documented-number]: hydrology.hydrology.", "has no source"] }

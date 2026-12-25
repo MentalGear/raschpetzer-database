@@ -1,0 +1,1 @@
+{ "description": "A figure source that does not say where it is in its document.", "edits": [{ "file": "sources", "path": ["fig-2-1", "locator"], "delete": true }], "expect": ["schema: sources.fig-2-1 → must have required property 'locator'"] }

@@ -1,0 +1,22 @@
+{
+  "_doc": "Known gaps against the citation rules of scripts/validate.mjs, recorded when the rules were introduced (2026-12-25) instead of inventing sources or rewriting values. Each entry names the rule, the fact path and, for locators, the exact value, so any edit to it is checked again. An entry that no longer matches fails validation: fix the data, then delete the entry. Never add an entry to hide a new value; cite it.",
+  "exceptions": [
+    { "rule": "locator-format", "path": "sources.survey-shaft-floors.locator", "value": "shaft detail drawings P-7A / P-5A / P-4", "reason": "The shaft detail drawings carry no figure number or page in the source as cited; needs the page of the drawings in Brochure 2018." },
+    { "rule": "locator-format", "path": "site.villa._prov.geo.loc", "value": "figs. B5, D1, E10; pp. 111, 122, 132", "reason": "Faber 1988 locators use the article's own style (several figures and pages in one); to be split into the standard format." },
+    { "rule": "locator-format", "path": "site.villa._prov.note.loc", "value": "pp. 112–116, 128–131", "reason": "Faber 1988 page style (pp., en dash); to be normalised to p.112-116; p.128-131." },
+    { "rule": "locator-format", "path": "site.villa._prov.role.loc", "value": "p. 121, 145", "reason": "Faber 1988 page style; to be normalised to p.121; p.145." },
+    { "rule": "locator-format", "path": "site.villa.reconstruction.finds[h].loc", "value": "p. 115", "reason": "Faber 1988 page style (space after p.)." },
+    { "rule": "locator-format", "path": "site.villa.reconstruction.finds[g].loc", "value": "p. 113", "reason": "Faber 1988 page style (space after p.)." },
+    { "rule": "locator-format", "path": "site.villa.reconstruction.finds[i].loc", "value": "p. 115", "reason": "Faber 1988 page style (space after p.)." },
+    { "rule": "documented-number", "path": "gallery.gallery.overflowChannel.surfaceOutlet.gps", "reason": "Field-surveyed GPS of the outlet (see its note), but the block inherits brochure2018 as its source; needs its own field-survey source entry." },
+    { "rule": "documented-number", "path": "shafts.shafts[P1].soundingGallery.heightAboveMainFloorM", "reason": "Derived (P1 depth 30 m minus 20 m, both p.16) but marked documented; should become status inferred with a pd-* entry, or cite p.16." },
+    { "rule": "documented-number", "path": "shafts.shafts[P1].soundingGallery.schematicExtentM", "reason": "A drawn stub length, not a documented extent (fig.5-3 marks the extent '?'); should carry status schematic." },
+    { "rule": "documented-number", "path": "site.timeline.spanAD", "reason": "The time slider's span (AD 100 to 2025), a display range rather than a sourced fact; should carry status modeled or move to the consumer's render config." },
+    { "rule": "documented-number", "path": "site.timeline.events[service].fromAD", "reason": "AD 140 is on p.4 (as for toAD) but has no locator of its own." },
+    { "rule": "documented-number", "path": "site.timeline.events[first-excav].toAD", "reason": "1914 (work abandoned) is cited only through fromAD's p.11." },
+    { "rule": "documented-number", "path": "site.timeline.events[speleo].toAD", "reason": "1970 (SIT 1968-70) is cited only through fromAD's p.11." },
+    { "rule": "documented-number", "path": "site.timeline.events[rediscovery].toAD", "reason": "Same year as fromAD (p.11-12), no locator of its own." },
+    { "rule": "documented-number", "path": "site.timeline.events[explore-east].toAD", "reason": "End of the eastern campaign is cited only through fromAD (p.12; fig.3-1)." },
+    { "rule": "documented-number", "path": "site.timeline.events[explore-west].toAD", "reason": "End of the western campaign (2000) is cited only through fromAD (p.12; fig.3-1)." }
+  ]
+}

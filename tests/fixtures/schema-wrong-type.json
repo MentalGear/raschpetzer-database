@@ -1,0 +1,1 @@
+{ "description": "A depth written as a string.", "edits": [{ "file": "shafts", "path": ["shafts", {"id": "P5"}, "depthM"], "set": "36" }], "expect": ["schema: shafts.shafts.", "depthM → must be number,null"] }

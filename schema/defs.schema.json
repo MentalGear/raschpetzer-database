@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MentalGear/raschpetzer-database/main/schema/defs.schema.json",
+  "title": "Shared definitions",
+  "description": "Building blocks used by the per-file schemas: ids, status, provenance, ranges, positions.",
+  "$defs": {
+    "doc": {
+      "type": "string",
+      "minLength": 1,
+      "description": "One line saying what the file or block holds."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "sourceId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "A key of sources.json (checked by scripts/validate.mjs)."
+    },
+    "shaftId": {
+      "type": "string",
+      "pattern": "^P-?[0-9]+A?$"
+    },
+    "crsId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A key of site.json crsRegistry (checked by scripts/validate.mjs)."
+    },
+    "crm": {
+      "type": "string",
+      "pattern": "^E[0-9]+[a-z]?_[A-Za-z_-]+$",
+      "description": "A CIDOC-CRM class."
+    },
+    "status": {
+      "enum": [
+        "documented",
+        "inferred",
+        "reconstructed",
+        "modeled",
+        "estimated",
+        "schematic",
+        "hypothetical"
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "paradataRef": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^pd-[a-z0-9-]+$"
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "locator": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Where in the source: format checked by scripts/validate.mjs (see README, Citations)."
+    },
+    "range": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "isoDate": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "provEntry": {
+      "type": "object",
+      "description": "Provenance of one field: its source (defaults to the record's), where in it (loc), its status (defaults to the record's) and a note. alt holds conflicting values from other sources, resolution the paradata entry that settles them.",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/sourceId"
+        },
+        "loc": {
+          "$ref": "#/$defs/locator"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "note": {
+          "type": "string"
+        },
+        "historical": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "alt": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "resolution": {
+          "type": "string",
+          "pattern": "^pd-[a-z0-9-]+$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "prov": {
+      "type": "object",
+      "description": "Per-field provenance: field name -> provEntry.",
+      "additionalProperties": {
+        "$ref": "#/$defs/provEntry"
+      }
+    },
+    "latLon": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "crs": {
+          "$ref": "#/$defs/crsId"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "lat",
+        "lon"
+      ]
+    },
+    "record": {
+      "type": "object",
+      "description": "Any block that carries provenance: a record default source/status, paradata and per-field _prov. Other keys are typed by the file schema.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "crm": {
+          "$ref": "#/$defs/crm"
+        },
+        "_doc": {
+          "$ref": "#/$defs/doc"
+        },
+        "source": {
+          "$ref": "#/$defs/sourceId"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "paradataRef": {
+          "$ref": "#/$defs/paradataRef"
+        },
+        "_prov": {
+          "$ref": "#/$defs/prov"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

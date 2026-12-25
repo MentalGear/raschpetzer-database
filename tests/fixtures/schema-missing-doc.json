@@ -1,0 +1,1 @@
+{ "description": "A fact file without its top-level _doc.", "edits": [{ "file": "poi", "path": ["_doc"], "delete": true }], "expect": ["must have required property '_doc'", "poi.json → no top-level \"_doc\""] }

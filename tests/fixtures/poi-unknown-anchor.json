@@ -1,0 +1,1 @@
+{ "description": "A POI anchored on a shaft that does not exist.", "edits": [{ "file": "poi", "path": ["pois", {"id": "p5"}, "anchorShaft"], "set": "P99" }], "expect": ["anchorShaft: unknown shaft \"P99\""] }

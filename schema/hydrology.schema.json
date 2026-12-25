@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MentalGear/raschpetzer-database/main/schema/hydrology.schema.json",
+  "title": "hydrology.json",
+  "description": "The qanat's water: flow, losses, chemistry and the springs of its catchment.",
+  "type": "object",
+  "properties": {
+    "_doc": {
+      "$ref": "defs.schema.json#/$defs/doc"
+    },
+    "hydrology": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "defs.schema.json#/$defs/id"
+        },
+        "crm": {
+          "$ref": "defs.schema.json#/$defs/crm"
+        },
+        "flowM3PerDay": {
+          "type": "number",
+          "minimum": 0
+        },
+        "deviationAtP4M3PerDay": {
+          "type": "number"
+        },
+        "seepageLossM3PerDay": {
+          "type": "number"
+        },
+        "springInfluxNearP8M3PerDay": {
+          "type": "number"
+        },
+        "hardnessFH": {
+          "type": "number",
+          "minimum": 0
+        },
+        "conductivityUScm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "pH": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 14
+        },
+        "waterQuality": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "defs.schema.json#/$defs/sourceId"
+        },
+        "status": {
+          "$ref": "defs.schema.json#/$defs/status"
+        },
+        "_prov": {
+          "$ref": "defs.schema.json#/$defs/prov"
+        },
+        "catchment": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "defs.schema.json#/$defs/id"
+              },
+              "name": {
+                "type": "string"
+              },
+              "flowM3PerDay": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "_catchmentProv": {
+          "$ref": "defs.schema.json#/$defs/provEntry"
+        }
+      },
+      "required": [
+        "id",
+        "flowM3PerDay",
+        "source",
+        "status",
+        "_prov"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "_doc",
+    "hydrology"
+  ],
+  "additionalProperties": false
+}

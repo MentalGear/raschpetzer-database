@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MentalGear/raschpetzer-database/main/schema/paradata.schema.json",
+  "title": "paradata.json",
+  "description": "The reasoning behind every modelled, inferred or reconstructed choice (pd-* ids), referenced by paradataRef.",
+  "type": "object",
+  "properties": {
+    "_doc": {
+      "$ref": "defs.schema.json#/$defs/doc"
+    }
+  },
+  "required": [
+    "_doc"
+  ],
+  "patternProperties": {
+    "^pd-[a-z0-9-]+$": {
+      "type": "object",
+      "properties": {
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "$ref": "defs.schema.json#/$defs/isoDate"
+        }
+      },
+      "required": [
+        "rationale",
+        "basis",
+        "author",
+        "date"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
