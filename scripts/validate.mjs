@@ -292,6 +292,35 @@ if (g) {
   }
 }
 
+// The diorama page (diorama/) keeps copies of geology values in diorama/data/diorama.json (see its
+// "_alignedWith"). They must equal data/geology.json, so the diorama and the app cannot drift apart.
+{
+  const DIO = new URL('../diorama/data/diorama.json', import.meta.url);
+  if (existsSync(DIO)) {
+    const dio = JSON.parse(readFileSync(DIO, 'utf8'));
+    const geo = data.geology?.geology || {};
+    const layer = code => (geo.strata || []).find(s => s.code === code) || {};
+    const canon = v => Array.isArray(v) ? v.map(canon) : v && typeof v === 'object'
+      ? Object.fromEntries(Object.keys(v).sort().map(k => [k, canon(v[k])])) : v;   // key order does not matter
+    const same = (a, b) => JSON.stringify(canon(a)) === JSON.stringify(canon(b));
+    const pairs = [
+      ['li2BaseMasl.masl', dio.li2BaseMasl?.masl, 'li2Base.masl', geo.li2Base?.masl],
+      ['li2BaseMasl.uncertaintyM', dio.li2BaseMasl?.uncertaintyM, 'li2Base.uncertaintyM', geo.li2Base?.uncertaintyM],
+      ['water.drainedLevel', dio.water?.drainedLevel, 'groundwater.drainedLevel', geo.groundwater?.drainedLevel],
+      ['water.seepageLevel', dio.water?.seepageLevel, 'groundwater.seepageLevel', geo.groundwater?.seepageLevel],
+      ['water.seepageLevelAboveFloorM', dio.water?.seepageLevelAboveFloorM, 'groundwater.seepageLevelAboveFloorM', geo.groundwater?.seepageLevelAboveFloorM],
+      ['coverAtShaftM.byShaft', dio.coverAtShaftM?.byShaft, 'strata[cover].thicknessAtShaftM', layer('cover').thicknessAtShaftM],
+      ['coverAtShaftM.plateauDefaultM', dio.coverAtShaftM?.plateauDefaultM, 'strata[cover].thicknessRangeM[0]', layer('cover').thicknessRangeM?.[0]],
+      ['marlBedsMasl.beds', dio.marlBedsMasl?.beds, 'strata[li1].marlBedsMasl', layer('li1').marlBedsMasl],
+    ];
+    for (const [dk, dv, gk, gv] of pairs) {
+      if (gv === undefined) errs.push(`diorama.json ${dk}: data/geology.json has no ${gk} to compare with`);
+      else if (!same(dv, gv)) errs.push(`diorama.json ${dk} = ${JSON.stringify(dv)} differs from data/geology.json ${gk} = ${JSON.stringify(gv)} (update the copy and its "_alignedWith")`);
+    }
+    if (dio.refShaft && !shaftIds.has(dio.refShaft)) errs.push(`diorama.json refShaft → unknown shaft "${dio.refShaft}"`);
+  }
+}
+
 // every data file says what it is: a top-level "_doc" string
 for (const [name, node] of Object.entries(data))
   if (typeof node._doc !== 'string' || !node._doc.trim()) warns.push(`${name}.json → no top-level "_doc" (one line saying what the file holds)`);
