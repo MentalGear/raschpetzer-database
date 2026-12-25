@@ -35,6 +35,16 @@ semantic versioning from `data-v1.0.0`; before that, consumers pin commits of `m
   is the formation on the plateaux around Walferdange (`brochure2018` p.6), not the qanat site,
   where the sandstone reaches about 20 m deep (p.14, fig.4-2). The value is unchanged. Reason:
   consumers quoted the range as the thickness under the Pëtschend plateau (SSOT plan conflict 5).
+- Chronicle locators (values unchanged). The chronicle of the excavations is on p.7-10 of the
+  English brochure, not p.11-12 (p.11 holds only photos):
+  - `site.timeline.first-excav` `_prov.fromAD.loc`: `p.11` → `p.7` (1913, P1 and P5 cleared to
+    about 10 m);
+  - `site.timeline.speleo` `_prov.fromAD.loc`: `p.11` → `p.8` (1964 GSL descent, 1967 GSL
+    clearance, 1968-70 SIT to 25.5 m; note expanded);
+  - `site.timeline.rediscovery` `_prov.fromAD.loc`: `p.11-12` → `p.8-9`;
+  - `site.timeline.dormant` `_prov.fromAD.loc`: `p.4; p.11` → `p.4; p.7`;
+  - `shafts.P1._prov.dates.loc`: `p.11` → `p.7`; `shafts.P5._prov.dates.loc`: `p.9; p.11-12`
+    → `p.7; p.8-9`.
 
 ### Tooling
 - `schema/defs.schema.json`: `provEntry` gains an optional `scope` string.
