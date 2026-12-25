@@ -17,7 +17,7 @@
                    "thicknessAtShaftM": { "loc": "p.18; p.31; fig.5-5", "note": "documented per shaft, m below the surface: P5 solid sandstone below 1.5 m (p.18, p.31); P6 rock top 371.55 m in the measured log (fig.5-5), 382.74 - 371.55 = 11.1 m. Other shafts use the plateau value (thicknessRangeM[0]). The app's section still draws the plateau value everywhere (per-shaft cover needs values for P7-P9 first)." } } },
       { "code": "li2", "name": "Luxembourg sandstone (Lias)", "role": "aquifer-permeable",
         "thicknessRangeM": [30, 80], "elevationRangeMasl": [350, 400],
-        "_prov": { "thicknessRangeM": { "loc": "p.6", "note": "country's main aquifer; at the horst crest the li2+li1 Liassic package digitises to ~50 m (fig.4-3)" },
+        "_prov": { "thicknessRangeM": { "loc": "p.6", "scope": "the Luxembourg sandstone formation on the high plateaux around Walferdange (p.6), not the qanat site: on the Pëtschend plateau it reaches only about 20 m deep (p.14, fig.4-2; see li2Base)", "note": "country's main aquifer; at the horst crest the li2+li1 Liassic package digitises to ~50 m (fig.4-3)" },
                    "elevationRangeMasl": { "loc": "p.6" } } },
       { "code": "li1", "name": "Marly sandstone, marl & limestone beds (Lias)", "role": "aquitard",
         "formation": "Elvange Formation (marls with limestone banks)",
