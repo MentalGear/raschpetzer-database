@@ -78,7 +78,7 @@
     },
     "provEntry": {
       "type": "object",
-      "description": "Provenance of one field: its source (defaults to the record's), where in it (loc), its status (defaults to the record's) and a note. alt holds conflicting values from other sources, resolution the paradata entry that settles them.",
+      "description": "Provenance of one field: its source (defaults to the record's), where in it (loc), its status (defaults to the record's), a note and, for a range, its scope. alt holds conflicting values from other sources, resolution the paradata entry that settles them.",
       "properties": {
         "source": {
           "$ref": "#/$defs/sourceId"
@@ -91,6 +91,11 @@
         },
         "note": {
           "type": "string"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What a value or range applies to (place, unit, population), when that is narrower or wider than the record it sits on."
         },
         "historical": {
           "type": "array",

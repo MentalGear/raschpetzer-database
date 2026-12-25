@@ -76,7 +76,10 @@ export function buildDocs(facts) {
   const geo = S.geology.geology;
   md += `\n## Geology [${cite(geo.source)}]\n\n`;
   md += `Strata dip ~${geo.strataDipPct}% ${geo.dipDirection}. Layers (top→bottom):\n\n`;
-  for (const l of geo.strata) md += `- **${l.code}** — ${l.name} (${l.role})${l.thicknessRangeM ? `, ${rng(l.thicknessRangeM)} m` : ''}\n`;
+  for (const l of geo.strata) {
+    const scope = l._prov?.thicknessRangeM?.scope;
+    md += `- **${l.code}** — ${l.name} (${l.role})${l.thicknessRangeM ? `, ${rng(l.thicknessRangeM)} m${scope ? ` (scope: ${scope})` : ''}` : ''}\n`;
+  }
 
   const hy = S.hydrology.hydrology;
   md += `\n## Hydrology [${cite(hy.source)}]\n\n`;
